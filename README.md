@@ -1,11 +1,28 @@
 # backtest-reviewer
 
+[![CI](https://github.com/shilpa-angadi/backtest-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/backtest-reviewer/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** reviewer that audits a trading backtest for four common ways a backtest lies, and is
 measured on **labelled synthetic backtests** — so the detectors' accuracy is a number, not a claim.
 No live data, no broker, no network; everything is deterministic and runs in CI.
 
 > Synthetic data only. This repo does not connect to any trading system. It demonstrates the
 > *reviewing* method on backtests whose flaws are injected and therefore known.
+
+## Demo
+
+<img src="assets/demo.svg" alt="backtest-reviewer demo" width="720">
+
+```console
+$ uv run btreview inspect --seed 1 --flaws lookahead,nocost
+backtest seed=1 injected=['lookahead', 'nocost']
+  bars=300 costs_bps=0.0 oos_sharpe=0.384 signal~return corr=+0.792
+  [lookahead] signal vs same-bar return is significant (t=+22.4, |t|>6); the position appears to peek at data it should predict
+  [nocost] 141 trades but 0 bps transaction cost; frictionless fills overstate returns
+```
+
+Two injected flaws in a synthetic backtest, each caught with the evidence that flagged it.
+
 
 ## What it checks
 
